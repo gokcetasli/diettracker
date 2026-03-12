@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beslenme & Spor Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1a14;
+  --card: #162010;
+  --card2: #1a2a1a;
+  --green: #7cb87a;
+  --green-light: #a8d5a6;
+  --green-dim: #3a5c38;
+  --gold: #d4a843;
+  --gold-dim: #7a5e1a;
+  --red: #c47a6a;
+  --text: #e8f0e6;
+  --text-mid: #8faa8d;
+  --text-dim: #4a6048;
+  --border: #1e3020;
+  --sport-bg: #0e1f1a;
+  --sport-accent: #5bbfa0;
+  --measure-bg: #1a1020;
+  --measure-accent: #c47ac4;
+  --shadow: rgba(0,0,0,0.4);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 300;
+  color: var(--text);
+  min-height: 100vh;
+  padding: 48px 20px 80px;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(124,184,122,0.07) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(91,191,160,0.05) 0%, transparent 50%);
+}
+
+/* HEADER */
+header { text-align: center; margin-bottom: 52px; }
+.eyebrow {
+  font-size: 9px; letter-spacing: 0.4em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 10px;
+}
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 58px);
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+header h1 em { font-style: italic; color: var(--green-light); }
+.goal-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--green-dim); border-radius: 30px;
+  padding: 6px 18px; margin-top: 14px;
+  font-size: 12px; color: var(--green-light); letter-spacing: 0.08em;
+}
+.goal-pill .arrow { color: var(--gold); font-size: 14px; }
+
+/* LEGEND */
+.legend {
+  display: flex; justify-content: center; gap: 24px;
+  margin-bottom: 40px; flex-wrap: wrap;
+}
+.leg { display: flex; align-items: center; gap: 7px; font-size: 10px; letter-spacing: 0.1em; color: var(--text-mid); }
+.leg-dot { width: 10px; height: 10px; border-radius: 50%; }
+.leg-normal { background: var(--green-dim); }
+.leg-sport { background: var(--sport-accent); }
+.leg-measure { background: var(--measure-accent); }
+
+/* WEEK */
+.week-block { margin-bottom: 52px; animation: fadeUp 0.5s ease both; }
+.week-block:nth-child(2){animation-delay:0.05s}
+.week-block:nth-child(3){animation-delay:0.10s}
+.week-block:nth-child(4){animation-delay:0.15s}
+.week-block:nth-child(5){animation-delay:0.20s}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.week-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; color: var(--green-light);
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.week-label::after {
+  content:''; flex:1; height:1px;
+  background: linear-gradient(90deg, var(--green-dim) 0%, transparent 100%);
+}
+
+/* GRID */
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+/* DAY CARD */
+.day-card {
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.day-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px var(--shadow); }
+.day-card.sport-day { border-color: rgba(91,191,160,0.25); }
+.day-card.measure-day { border-color: rgba(196,122,196,0.25); }
+
+/* DAY HEADER */
+.day-header {
+  padding: 14px 18px 10px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+.day-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; color: var(--text);
+}
+.badges { display: flex; gap: 6px; }
+.badge {
+  font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 20px; font-weight: 600;
+}
+.badge-sport { background: rgba(91,191,160,0.15); color: var(--sport-accent); }
+.badge-measure { background: rgba(196,122,196,0.15); color: var(--measure-accent); }
+.badge-rest { background: rgba(124,184,122,0.08); color: var(--text-dim); }
+
+/* SECTION */
+.section { padding: 12px 18px; border-top: 1px solid var(--border); }
+.section:first-of-type { border-top: none; }
+
+.section-title {
+  font-size: 8px; letter-spacing: 0.28em; text-transform: uppercase;
+  margin-bottom: 9px; display: flex; align-items: center; gap: 6px;
+}
+.section-title.meals { color: var(--green); }
+.section-title.sport { color: var(--sport-accent); }
+.section-title.measure { color: var(--measure-accent); }
+.section-title.rules { color: var(--gold); }
+
+/* ITEMS */
+.items { display: flex; flex-direction: column; gap: 6px; }
+
+.item {
+  display: flex; align-items: flex-start; gap: 9px;
+  cursor: pointer; user-select: none;
+}
+.item input[type="checkbox"] { display: none; }
+
+.box {
+  flex-shrink: 0; width: 16px; height: 16px;
+  border-radius: 4px; border: 1.5px solid var(--green-dim);
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 2px;
+  transition: background 0.15s, border-color 0.15s;
+  background: transparent;
+}
+.sport-section .box { border-color: rgba(91,191,160,0.4); }
+.measure-section .box { border-color: rgba(196,122,196,0.4); }
+.rules-section .box { border-color: rgba(212,168,67,0.4); }
+
+.item input:checked ~ .box { background: var(--green); border-color: var(--green); }
+.sport-section .item input:checked ~ .box { background: var(--sport-accent); border-color: var(--sport-accent); }
+.measure-section .item input:checked ~ .box { background: var(--measure-accent); border-color: var(--measure-accent); }
+.rules-section .item input:checked ~ .box { background: var(--gold); border-color: var(--gold); }
+
+.box svg { display: none; width: 9px; height: 9px; }
+.item input:checked ~ .box svg { display: block; }
+
+.item-text {
+  font-size: 12px; line-height: 1.5; color: var(--text-mid);
+  transition: color 0.15s;
+}
+.item input:checked ~ .item-text {
+  color: var(--text-dim);
+  text-decoration: line-through;
+  text-decoration-color: var(--green-dim);
+}
+
+/* WEIGHT INPUT */
+.weight-input-wrap {
+  display: flex; align-items: center; gap: 8px; margin-top: 4px;
+}
+.weight-input {
+  background: var(--measure-bg);
+  border: 1px solid rgba(196,122,196,0.3);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  padding: 5px 10px;
+  width: 90px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.weight-input:focus { border-color: var(--measure-accent); }
+.weight-unit { font-size: 11px; color: var(--text-dim); }
+.weight-saved { font-size: 10px; color: var(--measure-accent); display: none; }
+
+/* FOOTER */
+.day-footer {
+  padding: 10px 18px;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.complete-btn { display: flex; align-items: center; gap: 7px; cursor: pointer; user-select: none; }
+.complete-btn input { display: none; }
+.complete-circle {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 1.5px solid var(--text-dim);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+.complete-btn input:checked ~ .complete-circle { background: var(--green); border-color: var(--green); }
+.complete-circle svg { display: none; width: 10px; height: 10px; }
+.complete-btn input:checked ~ .complete-circle svg { display: block; }
+.complete-lbl { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); }
+.complete-btn input:checked ~ .complete-circle ~ .complete-lbl { display: none; }
+.complete-done { display: none; font-size: 9px; letter-spacing: 0.12em; color: var(--green); font-weight: 600; }
+.complete-btn input:checked ~ .complete-circle ~ .complete-done { display: block; }
+.prog { font-size: 10px; color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">4 Haftalık Program</p>
+  <h1>Beslenme & <em>Spor Tracker</em></h1>
+  <div class="goal-pill">
+    64.5 kg <span class="arrow">→</span> 60–61 kg
+  </div>
+</header>
+
+<div class="legend">
+  <div class="leg"><div class="leg-dot leg-normal"></div> Normal Gün</div>
+  <div class="leg"><div class="leg-dot leg-sport"></div> Spor Günü (Salı / Perşembe / Cumartesi)</div>
+  <div class="leg"><div class="leg-dot leg-measure"></div> Ölçüm Günü (Her Hafta Pazartesi)</div>
+</div>
+
+<div id="tracker"></div>
+
+<script>
+const CHECK = `<svg viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5,6 4.5,9 10.5,3"/></svg>`;
+const LS_KEY = 'diet_tracker_v1';
+function load() { try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch(e) { return {}; } }
+function save(s) { try { localStorage.setItem(LS_KEY, JSON.stringify(s)); } catch(e) {} }
+let STATE = load();
+
+const DAYS = ['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+const SPORT_DAYS = ['Salı','Perşembe','Cumartesi'];
+const MEASURE_DAY = 'Pazartesi';
+
+const MEALS = [
+  { label: '☀️ 07:00 — Whey protein shake', sub: '+ 5 badem veya ½ elma' },
+  { label: '🕙 10:30 — Ara öğün', sub: 'kefir / yumurta / badem / yoğurt+tarçın' },
+  { label: '🍽 13:00 — Öğle', sub: 'hindi füme dürüm veya tavuklu salata' },
+  { label: '🕓 16:30 — Ara öğün', sub: 'elma / kefir / badem / yumurta' },
+  { label: '🌙 19:00 — Akşam', sub: 'omlet+salata / yoğurt+protein / ızgara tavuk+sebze' },
+];
+
+const SPORT_ITEMS = [
+  'Antrenman tamamlandı 💪',
+  'Spor sonrası: bulgur (3–4 yemek kaşığı) veya küçük patates',
+];
+
+const RULES = [
+  '💧 2–2.5 litre su',
+  '🚫 Akşam ekmek yok',
+  '🍬 Tatlı minimum',
+];
+
+const WALK = '🚶 Yürüyüş yapıldı';
+
+function uid(week, day, type, i) {
+  return `d${week}_${day.replace(/[^a-z]/gi,'')}_${type}_${i}`;
+}
+
+function buildItem(label, sub, id, section) {
+  const text = sub ? `${label} <span style="font-size:10px;color:var(--text-dim);display:block">${sub}</span>` : label;
+  return `<label class="item">
+    <input type="checkbox" id="${id}" onchange="onCheck(this)">
+    <span class="box">${CHECK}</span>
+    <span class="item-text">${text}</span>
+  </label>`;
+}
+
+function buildDay(week, dayName) {
+  const isSport = SPORT_DAYS.includes(dayName);
+  const isMeasure = dayName === MEASURE_DAY;
+  const cardClass = isSport ? 'sport-day' : isMeasure ? 'measure-day' : '';
+  const wid = `w${week}_${dayName.replace(/[^a-z]/gi,'')}`;
+
+  let badges = '';
+  if (isMeasure) badges += `<span class="badge badge-measure">⚖️ Ölçüm</span>`;
+  if (isSport) badges += `<span class="badge badge-sport">🏋️ Spor</span>`;
+  if (!isSport && !isMeasure) badges += `<span class="badge badge-rest">Dinlenme</span>`;
+
+  // Meals section
+  let mealsHtml = MEALS.map((m,i) => buildItem(m.label, m.sub, uid(week,dayName,'meal',i))).join('');
+
+  // Sport section
+  let sportHtml = '';
+  if (isSport) {
+    sportHtml = `<div class="section sport-section">
+      <div class="section-title sport">🏋️ Spor</div>
+      <div class="items">${SPORT_ITEMS.map((s,i) => buildItem(s,'',uid(week,dayName,'sport',i))).join('')}</div>
+    </div>`;
+  }
+
+  // Walk (every day)
+  let walkHtml = buildItem(WALK,'',uid(week,dayName,'walk',0));
+
+  // Rules
+  let rulesHtml = RULES.map((r,i) => buildItem(r,'',uid(week,dayName,'rule',i))).join('');
+
+  // Measure section
+  let measureHtml = '';
+  if (isMeasure) {
+    const wInputId = `weight_${wid}`;
+    measureHtml = `<div class="section measure-section">
+      <div class="section-title measure">⚖️ Haftalık Ölçüm</div>
+      <div class="weight-input-wrap">
+        <input class="weight-input" type="number" step="0.1" min="50" max="100"
+          id="${wInputId}" placeholder="0.0"
+          oninput="saveWeight('${wInputId}', this.value)">
+        <span class="weight-unit">kg</span>
+        <span class="weight-saved" id="saved_${wInputId}">✓ Kaydedildi</span>
+      </div>
+    </div>`;
+  }
+
+  const completeId = uid(week, dayName, 'done', 0);
+  const totalItems = MEALS.length + (isSport ? SPORT_ITEMS.length : 0) + 1 + RULES.length;
+
+  return `
+  <div class="day-card ${cardClass}" id="card_${completeId}">
+    <div class="day-header">
+      <span class="day-name">${dayName}</span>
+      <div class="badges">${badges}</div>
+    </div>
+
+    <div class="section meals-section">
+      <div class="section-title meals">🥗 Öğünler</div>
+      <div class="items">${mealsHtml}</div>
+    </div>
+
+    ${sportHtml}
+
+    <div class="section rules-section">
+      <div class="section-title rules">📋 Günlük Kurallar</div>
+      <div class="items">${rulesHtml}${walkHtml}</div>
+    </div>
+
+    ${measureHtml}
+
+    <div class="day-footer">
+      <label class="complete-btn">
+        <input type="checkbox" id="${completeId}" onchange="onComplete(this)">
+        <span class="complete-circle">${CHECK}</span>
+        <span class="complete-lbl">Günü Tamamla</span>
+        <span class="complete-done">✓ Tamamlandı</span>
+      </label>
+      <span class="prog" id="prog_${completeId}">0 / ${totalItems}</span>
+    </div>
+  </div>`;
+}
+
+function buildWeek(w) {
+  return `<div class="week-block">
+    <div class="week-label">${w}. Hafta</div>
+    <div class="days-grid">${DAYS.map(d => buildDay(w,d)).join('')}</div>
+  </div>`;
+}
+
+let html = '';
+for (let w = 1; w <= 4; w++) html += buildWeek(w);
+document.getElementById('tracker').innerHTML = html;
+
+function refreshCard(card) {
+  const checks = card.querySelectorAll('.items input[type="checkbox"]');
+  const checked = [...checks].filter(c => c.checked).length;
+  const total = checks.length;
+  const ci = card.querySelector('.complete-btn input');
+  const prog = document.getElementById('prog_' + ci.id);
+  if (prog) prog.textContent = `${checked} / ${total}`;
+  const lbl = card.querySelector('.complete-lbl');
+  const done = card.querySelector('.complete-done');
+  if (ci.checked) { if(lbl) lbl.style.display='none'; if(done) done.style.display='block'; }
+  else { if(lbl) lbl.style.display=''; if(done) done.style.display='none'; }
+}
+
+function onCheck(cb) {
+  STATE[cb.id] = cb.checked;
+  save(STATE);
+  const card = cb.closest('.day-card');
+  const checks = card.querySelectorAll('.items input[type="checkbox"]');
+  if ([...checks].every(c => c.checked)) {
+    const ci = card.querySelector('.complete-btn input');
+    ci.checked = true; STATE[ci.id] = true; save(STATE);
+  }
+  refreshCard(card);
+}
+
+function onComplete(cb) {
+  STATE[cb.id] = cb.checked;
+  save(STATE);
+  refreshCard(cb.closest('.day-card'));
+}
+
+function saveWeight(id, val) {
+  STATE['w_' + id] = val;
+  save(STATE);
+  const saved = document.getElementById('saved_' + id);
+  if (saved) { saved.style.display = 'inline'; setTimeout(() => saved.style.display='none', 1500); }
+}
+
+// Restore
+Object.entries(STATE).forEach(([id, val]) => {
+  if (id.startsWith('w_weight_')) {
+    const el = document.getElementById(id.replace('w_',''));
+    if (el) el.value = val;
+  } else {
+    const el = document.getElementById(id);
+    if (el && el.type === 'checkbox') el.checked = val;
+  }
+});
+document.querySelectorAll('.day-card').forEach(refreshCard);
+</script>
+</body>
+</html>
